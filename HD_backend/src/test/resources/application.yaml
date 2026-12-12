@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:healthypets;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;INIT=CREATE SCHEMA IF NOT EXISTS healthy_pets_bd_2\;CREATE DOMAIN IF NOT EXISTS healthy_pets_bd_2.rol_usuario AS VARCHAR(50)\;CREATE DOMAIN IF NOT EXISTS healthy_pets_bd_2.estado_cita AS VARCHAR(50)\;CREATE DOMAIN IF NOT EXISTS healthy_pets_bd_2.especialidad_veterinario AS VARCHAR(50)
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  flyway:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        default_schema: healthy_pets_bd_2
+        dialect: api_healthy_pet.TestH2PostgreSqlDialect
+
+jwt:
+  secret: Q2FtYmlhclBvclVuU2VjcmV0b1NlZ3Vyb0RlMzJCeXRlc01pbmltbw==
+  expiration: 3600000
+  refresh-expiration: 604800000
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173,http://localhost:3000
+  clinic:
+    open-hour: 8
+    close-hour: 20
+  seed:
+    enabled: true

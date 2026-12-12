@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -10,11 +10,8 @@ import { ApiError } from "@/lib/axios";
 export default function LoginPage() {
   const router = useRouter();
 
-  // Precarga ambos destinos para que la navegación tras el login sea instantánea.
-  useEffect(() => {
-    router.prefetch("/dashboard");
-    router.prefetch("/cliente");
-  }, [router]);
+  // Sin prefetch de /dashboard o /cliente: hecho antes del login, el proxy lo
+  // redirige a /login (no hay token) y el router reutiliza esa respuesta cacheada.
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -41,7 +38,9 @@ export default function LoginPage() {
         role = "worker";
       }
       setRole(role);
-      router.push(role === "client" ? "/cliente" : "/dashboard");
+      // replace + refresh: descarta cualquier respuesta cacheada sin sesión.
+      router.replace(role === "client" ? "/cliente" : "/dashboard");
+      router.refresh();
     } catch (err) {
       const message =
         err instanceof ApiError && err.status === 401

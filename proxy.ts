@@ -34,15 +34,27 @@ export function proxy(request: NextRequest) {
 
   // Secciones del dashboard vetadas según el rol (defensa aunque no se muestren en el menú):
   //  - veterinario: no ve Clientes ni Veterinarios
-  //  - recepcionista: no ve Recepcionistas
+  //  - recepcionista: solo Home, Citas, Clientes y Mascotas (lista cerrada)
   const hiddenByRole: Record<string, string[]> = {
     veterinarian: ["/dashboard/clientes", "/dashboard/veterinarios"],
-    receptionist: ["/dashboard/recepcionistas"],
+  };
+  // Mantener en sync con ALLOWED_BY_ROLE de AppSidebar.tsx.
+  const allowedByRole: Record<string, string[]> = {
+    receptionist: ["/dashboard/citas", "/dashboard/clientes", "/dashboard/mascotas"],
   };
   if (isDashboard && token && role) {
-    const blocked = hiddenByRole[role] ?? [];
-    if (blocked.some((base) => pathname.startsWith(base))) {
-      return redirectTo("/dashboard");
+    const allowed = allowedByRole[role];
+    if (allowed) {
+      const ok =
+        pathname === "/dashboard" ||
+        pathname === "/dashboard/" ||
+        allowed.some((base) => pathname === base || pathname.startsWith(`${base}/`));
+      if (!ok) return redirectTo("/dashboard");
+    } else {
+      const blocked = hiddenByRole[role] ?? [];
+      if (blocked.some((base) => pathname.startsWith(base))) {
+        return redirectTo("/dashboard");
+      }
     }
   }
 

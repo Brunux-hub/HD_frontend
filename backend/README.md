@@ -82,10 +82,10 @@ Una vez iniciado el servidor, accede a la documentación interactiva en:
 
 | Rol | Username | Password | Propósito |
 | :--- | :--- | :--- | :--- |
-| **Administrador** | `admin` | `password123` | Control total del sistema y gestión de usuarios. |
-| **Veterinario** | `vet_alejandro` | `password123` | Consultas, historiales médicos y vacunas. |
-| **Veterinaria** | `vet_lucia` | `password123` | Cirugías y consultas médicas. |
-| **Recepcionista** | `recep_maria` | `password123` | Registro de clientes, mascotas y citas. |
+| **Administrador** | `admin@healthypets.com` | `admin123` | Control total del sistema y gestión de usuarios. |
+| **Veterinario** | `veterinario@healthypets.com` | `vet12345` | Consultas, historiales médicos y vacunas. |
+| **Veterinario** | `veterinario2@healthypets.com` | `vet12345` | Cirugías y consultas médicas. |
+| **Recepcionista** | `recepcionista@healthypets.com` | `recep123` | Registro de clientes, mascotas y citas. |
 | **Cliente** | `client_carlos` | `password123` | Portal de autoservicio y carnet de vacunas. |
 
 ---

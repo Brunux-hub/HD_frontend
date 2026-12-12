@@ -42,13 +42,25 @@ La aplicación busca ofrecer una solución centralizada que permita:
 
 ## Inicio Rápido (Fullstack) 🚀
 
-### 1. Levantar la Base de Datos PostgreSQL
-Se proporciona un archivo `docker-compose.yml` para levantar PostgreSQL 16 localmente:
+### Opción A — Todo con Docker (recomendada)
+Un solo comando levanta PostgreSQL, backend y frontend:
 ```bash
-docker compose up -d
+docker compose up --build -d
 ```
+* Frontend: [http://localhost:3000](http://localhost:3000)
+* Backend / Swagger: [http://localhost:8080/api/docs](http://localhost:8080/api/docs)
+* El backend aplica el esquema (Prisma) y siembra la BD automáticamente al arrancar.
+* Para ver los logs: `docker compose logs -f` · Para parar todo: `docker compose down`
 
-### 2. Levantar el Backend (NestJS + Prisma)
+### Opción B — Manual (desarrollo con hot-reload en el host)
+
+#### 1. Levantar solo la Base de Datos PostgreSQL
+```bash
+docker compose up -d postgres
+```
+* No uses `docker compose up -d` a secas en esta modalidad: los contenedores de backend/frontend ocupan los puertos 8080 y 3000 que usarías en el host.
+
+#### 2. Levantar el Backend (NestJS + Prisma)
 En una nueva terminal:
 ```bash
 cd backend

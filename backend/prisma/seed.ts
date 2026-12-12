@@ -6,48 +6,51 @@ const prisma = new PrismaClient();
 async function main() {
   console.log('🌱 Starting database seeding...');
 
-  const passwordHash = await bcrypt.hash('password123', 10);
+  const adminHash = await bcrypt.hash('admin123', 10);
+  const recepHash = await bcrypt.hash('recep123', 10);
+  const vetHash = await bcrypt.hash('vet12345', 10);
+  const clientHash = await bcrypt.hash('password123', 10);
 
   // 1. Seed Users
   const adminUser = await prisma.user.upsert({
-    where: { username: 'admin' },
-    update: { password: passwordHash },
+    where: { username: 'admin@healthypets.com' },
+    update: { password: adminHash },
     create: {
-      username: 'admin',
-      password: passwordHash,
+      username: 'admin@healthypets.com',
+      password: adminHash,
       type: UserType.ADMIN,
       role: StaffRole.ADMIN,
     },
   });
 
   const vetUser1 = await prisma.user.upsert({
-    where: { username: 'vet_alejandro' },
-    update: { password: passwordHash },
+    where: { username: 'veterinario@healthypets.com' },
+    update: { password: vetHash },
     create: {
-      username: 'vet_alejandro',
-      password: passwordHash,
+      username: 'veterinario@healthypets.com',
+      password: vetHash,
       type: UserType.WORKER,
       role: StaffRole.VETERINARIAN,
     },
   });
 
   const vetUser2 = await prisma.user.upsert({
-    where: { username: 'vet_lucia' },
-    update: { password: passwordHash },
+    where: { username: 'veterinario2@healthypets.com' },
+    update: { password: vetHash },
     create: {
-      username: 'vet_lucia',
-      password: passwordHash,
+      username: 'veterinario2@healthypets.com',
+      password: vetHash,
       type: UserType.WORKER,
       role: StaffRole.VETERINARIAN,
     },
   });
 
   const recepUser = await prisma.user.upsert({
-    where: { username: 'recep_maria' },
-    update: { password: passwordHash },
+    where: { username: 'recepcionista@healthypets.com' },
+    update: { password: recepHash },
     create: {
-      username: 'recep_maria',
-      password: passwordHash,
+      username: 'recepcionista@healthypets.com',
+      password: recepHash,
       type: UserType.WORKER,
       role: StaffRole.RECEPTIONIST,
     },
@@ -55,10 +58,10 @@ async function main() {
 
   const clientUser = await prisma.user.upsert({
     where: { username: 'client_carlos' },
-    update: { password: passwordHash },
+    update: { password: clientHash },
     create: {
       username: 'client_carlos',
-      password: passwordHash,
+      password: clientHash,
       type: UserType.WORKER,
       role: StaffRole.CLIENT,
     },
@@ -72,9 +75,9 @@ async function main() {
     update: {},
     create: {
       id_user: recepUser.id_user,
-      names: 'Maria',
-      last_names: 'Solis Perez',
-      email: 'maria.solis@healthypets.com',
+      names: 'Lucia',
+      last_names: 'Paredes',
+      email: 'lucia.paredes@healthypets.com',
       phone_number: '+51 987654321',
     },
   });
@@ -85,8 +88,8 @@ async function main() {
     create: {
       id_user: vetUser1.id_user,
       names: 'Alejandro',
-      last_names: 'Martinez Ruiz',
-      number_license: 'CMVP-10293',
+      last_names: 'Martinez',
+      number_license: 'CMVP-1001',
       specialty: 'General Medicine',
       email: 'alejandro.martinez@healthypets.com',
       phone_number: '+51 912345678',
@@ -98,11 +101,11 @@ async function main() {
     update: {},
     create: {
       id_user: vetUser2.id_user,
-      names: 'Lucia',
-      last_names: 'Fernandez Lopez',
-      number_license: 'CMVP-20481',
-      specialty: 'Surgery & Orthopedics',
-      email: 'lucia.fernandez@healthypets.com',
+      names: 'Valeria',
+      last_names: 'Rojas',
+      number_license: 'CMVP-1002',
+      specialty: 'Dermatology',
+      email: 'valeria.rojas@healthypets.com',
       phone_number: '+51 923456789',
     },
   });

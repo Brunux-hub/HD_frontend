@@ -13,6 +13,7 @@ import { MedicalHistoriesModule } from './modules/medical-histories/medical-hist
 import { VaccinesModule } from './modules/vaccines/vaccines.module';
 import { VaccinationsModule } from './modules/vaccinations/vaccinations.module';
 import { ReportsModule } from './modules/reports/reports.module';
+import { IotModule } from './modules/iot/iot.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { ReportsModule } from './modules/reports/reports.module';
       isGlobal: true,
     }),
     PrismaModule,
+    IotModule,
     AuthModule,
     UsersModule,
     OwnersModule,

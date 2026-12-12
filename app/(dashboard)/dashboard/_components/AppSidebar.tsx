@@ -60,7 +60,16 @@ const items = [
 // Secciones ocultas por rol (ruta base).
 const HIDDEN_BY_ROLE: Record<string, string[]> = {
   veterinarian: ["/dashboard/clientes", "/dashboard/veterinarios"],
-  receptionist: ["/dashboard/recepcionistas"],
+};
+
+// Roles con lista cerrada: solo ven estas secciones (mantener en sync con proxy.ts).
+const ALLOWED_BY_ROLE: Record<string, string[]> = {
+  receptionist: [
+    "/dashboard",
+    "/dashboard/citas",
+    "/dashboard/clientes",
+    "/dashboard/mascotas",
+  ],
 };
 
 const AppSidebar = ({ role = "worker" }: { role?: Role }) => {
@@ -68,7 +77,10 @@ const AppSidebar = ({ role = "worker" }: { role?: Role }) => {
   const { setOpen, isMobile } = useSidebar();
 
   const hidden = HIDDEN_BY_ROLE[role] ?? [];
-  const visibleItems = items.filter((item) => !hidden.includes(item.url));
+  const allowed = ALLOWED_BY_ROLE[role];
+  const visibleItems = items.filter((item) =>
+    allowed ? allowed.includes(item.url) : !hidden.includes(item.url),
+  );
 
   const handleLogout = () => {
     logout();

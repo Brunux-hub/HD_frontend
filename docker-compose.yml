@@ -17,5 +17,43 @@ services:
       timeout: 5s
       retries: 5
 
+  backend:
+    build: ./backend
+    container_name: healthy-pets-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://postgres:${DB_PASSWORD:-postgres}@postgres:5432/${DB_NAME:-healthy_pets_db}?schema=public
+      JWT_SECRET: ${JWT_SECRET:-local-dev-jwt-secret}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-24h}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      PORT: "8080"
+      # Aviso al ESP32 (Wokwi) cuando se crea una cita. Debe coincidir con MQTT_TOPIC del sketch.ino.
+      MQTT_ENABLED: ${MQTT_ENABLED:-true}
+      MQTT_URL: ${MQTT_URL:-mqtt://broker.hivemq.com:1883}
+      MQTT_TOPIC: ${MQTT_TOPIC:-healthypets/alarma/ad0b02cbc9c62066}
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/docs"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 90s
+
+  frontend:
+    build: .
+    container_name: healthy-pets-frontend
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:8080
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
 volumes:
   postgres_data:

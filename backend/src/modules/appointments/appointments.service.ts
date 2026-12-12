@@ -2,10 +2,14 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { CreateAppointmentDto, UpdateAppointmentDto } from './dto/appointment.dto';
 import { AppointmentStatus } from '@prisma/client';
+import { MqttService } from '../iot/mqtt.service';
 
 @Injectable()
 export class AppointmentsService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private mqtt: MqttService,
+  ) {}
 
   private mapAppointment(app: any) {
     if (!app) return null;
@@ -99,6 +103,9 @@ export class AppointmentsService {
       },
       include: this.includeQuery,
     });
+
+    // Aviso al ESP32 (buzzer en Wokwi). No bloquea ni puede hacer fallar la creación.
+    this.mqtt.notifyNewAppointment(created.id_appointment);
 
     return this.mapAppointment(created);
   }
